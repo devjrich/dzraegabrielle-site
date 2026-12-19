@@ -23,7 +23,7 @@
 <div id="sale" class="sale" hidden>
   <span><b id="saleText"></b> with code</span>
   <button type="button" class="sale-code" id="saleCode" aria-label="Copy discount code"></button>
-  <span class="sale-end">Ends <span id="saleEnds"></span></span>
+  <span class="sale-end">Ends in <span id="saleCountdown"></span></span>
 </div>
 
 <header class="nav" id="nav">
@@ -83,6 +83,15 @@
 <section class="manifesto">
   <div class="wrap">
     <p class="mani-text">No crash diets. No banned foods. No two-hour workouts. Just a clear plan that fits the life you already have, so the results <i>actually stay.</i></p>
+    <div class="intro-video" id="vidWrap">
+      <video id="meetVideo" playsinline preload="none" poster="images/meet-dzrae-poster.jpg">
+        <source src="images/meet-dzrae.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="play" id="playBtn" aria-label="Play the welcome video">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+        <span>Watch: a welcome from Dz-Rae</span>
+      </button>
+    </div>
   </div>
 </section>
 
@@ -168,6 +177,7 @@
     <div class="coach-grid">
       <div class="coach-copy">
         <p class="kicker light">1:1 Coaching · By application</p>
+        <p class="spots" data-spots hidden><span class="pulse"></span><span class="spots-text"></span></p>
         <h2>Want me in your corner?</h2>
         <p class="coach-lead">Personal nutrition and training coaching designed around your lifestyle, for people who are ready for real change.</p>
       </div>
@@ -186,6 +196,7 @@
     <div class="apply" id="apply">
       <div class="apply-head">
         <div>
+          <p class="spots spots-dark" data-spots hidden><span class="pulse"></span><span class="spots-text"></span></p>
           <h3>Apply for 1:1 coaching</h3>
           <p>It takes a few minutes. Please only apply if you're ready for real transformation.</p>
         </div>
@@ -204,15 +215,6 @@
       <h2>Not ready yet? Start free.</h2>
       <p class="sec-sub left">Join the free Transformation Institute community. Get tons of free trainings on sleep, stress, metabolism, protein and fat loss, plus people on the same journey as you.</p>
       <a data-link="communityLink" href="#" target="_blank" rel="noopener" class="btn btn-dark btn-lg">Join free <span class="arr">→</span></a>
-    </div>
-    <div class="comm-video" id="vidWrap">
-      <video id="meetVideo" playsinline preload="none" poster="images/meet-dzrae-poster.jpg">
-        <source src="images/meet-dzrae.mp4" type="video/mp4">
-      </video>
-      <button type="button" class="play" id="playBtn" aria-label="Play the welcome video">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-        <span>Watch the welcome</span>
-      </button>
     </div>
     <ul class="topics" aria-label="Free training topics">
       <li>Sleep</li><li>Stress</li><li>Hydration</li><li>Metabolism</li><li>Calories</li><li>Recovery</li><li>Carbs &amp; fiber</li><li>Protein</li><li>Dietary fats</li><li>Muscle gain</li><li>Sustainable fat loss</li><li>Injuries</li>

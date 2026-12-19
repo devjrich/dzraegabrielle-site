@@ -19,14 +19,14 @@
   }
 
   /* ---- Sale banner (hides itself after the end date) ---- */
-  var saleOn = false;
+  var saleOn = false, saleEnd = null;
   if (S.showSale && S.saleCode) {
     var end = S.saleEnds ? new Date(S.saleEnds + 'T23:59:59') : null;
     if (!end || isNaN(end) || new Date() <= end) {
       saleOn = true;
       $('saleCode').textContent = S.saleCode;
       $('saleText').textContent = S.saleText ? S.saleText.charAt(0).toUpperCase() + S.saleText.slice(1) : 'Save';
-      $('saleEnds').textContent = end && !isNaN(end) ? end.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'soon';
+      saleEnd = end && !isNaN(end) ? end : null;
       $('sale').hidden = false;
       document.body.classList.add('has-sale');
       $('saleCode').addEventListener('click', function () {
@@ -34,6 +34,25 @@
         toast('Code ' + S.saleCode + ' copied. Use it at checkout.');
       });
     }
+  }
+
+  /* ---- Prices + checkout links ---- */
+  function money(n) { return '$' + (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, ''); }
+  function checkoutUrl(p) {
+    if (!p.variantId || !S.shopLink) return p.buyLink || '#';
+    return S.shopLink.replace(/\/$/, '') + '/cart/' + encodeURIComponent(p.variantId) + ':1' +
+      (saleOn ? '?discount=' + encodeURIComponent(S.saleCode) : '');
+  }
+  function priceHtml(p) {
+    var full = parseFloat(p.price);
+    if (isNaN(full)) return '';
+    var pct = parseFloat(S.salePercent);
+    if (saleOn && pct > 0) {
+      return '<div class="price-row"><span class="price-now">' + money(full * (1 - pct / 100)) + '</span>' +
+        '<span class="price-was">' + money(full) + '</span><span class="price-save">Save ' + pct + '%</span></div>' +
+        '<p class="price-note">Code <b>' + esc(S.saleCode) + '</b> is applied for you at checkout.</p>';
+    }
+    return '<div class="price-row"><span class="price-now">' + money(full) + '</span></div><p class="price-note">One-time payment. Yours to keep.</p>';
   }
 
   /* ---- Programs: tabs + panels ---- */
@@ -54,10 +73,13 @@
         '<ul class="pp-list">' + (p.includes || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '</div>' +
       '<div class="pp-buy">' +
-        '<div class="pp-buy-top"><strong>Start ' + esc(p.name) + ' today</strong><p>12 weeks · Beginner to advanced · Yours to keep</p></div>' +
-        '<div class="shopify-slot" id="buy-' + i + '"><div class="buy-loading">Loading price…</div></div>' +
-        (saleOn ? '<p class="pp-code">Use code <b>' + esc(S.saleCode) + '</b> at checkout for ' + esc(S.saleText) + '</p>' : '') +
-        '<div class="pp-trust"><span>No extreme diets</span><span>No banned foods</span></div>' +
+        '<div class="pp-buy-top"><strong>Start ' + esc(p.name) + ' today</strong><p>12 weeks · Beginner to advanced · Instant access</p></div>' +
+        '<div>' + priceHtml(p) +
+          '<a class="btn btn-pink btn-lg buy-btn" href="' + esc(checkoutUrl(p)) + '" target="_blank" rel="noopener">Get the program <span class="arr">→</span></a>' +
+          (p.buyLink ? '<a class="buy-sub" href="' + esc(p.buyLink) + '" target="_blank" rel="noopener">See program details</a>' : '') +
+        '</div>' +
+        (saleOn && saleEnd ? '<div class="timer">Sale ends in <span data-countdown>…</span></div>' : '') +
+        '<div class="pp-trust"><span>No extreme diets</span><span>No banned foods</span><span>Secure checkout</span></div>' +
       '</div>' +
     '</article>';
   }).join('');
@@ -83,53 +105,27 @@
     if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); select((cur - 1 + programs.length) % programs.length, true); }
   });
 
-  /* ---- Shopify buy buttons (price + checkout come from Shopify) ---- */
-  var SHOP = { domain: 'rqrubu-za.myshopify.com', token: '38ff82c15242bf79a104c7d4f5e71526' };
-  function shopifyInit() {
-    var client = ShopifyBuy.buildClient({ domain: SHOP.domain, storefrontAccessToken: SHOP.token });
-    ShopifyBuy.UI.onReady(client).then(function (ui) {
-      programs.forEach(function (p, i) {
-        var node = $('buy-' + i);
-        node.innerHTML = '';
-        ui.createComponent('product', {
-          id: p.shopifyId,
-          node: node,
-          moneyFormat: '%24%7B%7Bamount%7D%7D',
-          options: {
-            product: {
-              buttonDestination: 'checkout',
-              contents: { img: false, title: false, price: true, button: true, options: true },
-              text: { button: 'Get the program →' },
-              googleFonts: ['Inter'],
-              styles: {
-                product: { 'text-align': 'left', 'max-width': '100%', 'margin-left': '0', 'margin-bottom': '0' },
-                prices: { 'margin-bottom': '16px' },
-                price: { 'font-family': 'Inter, sans-serif', 'font-size': '40px', 'font-weight': '600', color: '#121014' },
-                compareAt: { 'font-family': 'Inter, sans-serif', 'font-size': '20px', color: '#6e6870' },
-                button: {
-                  'font-family': 'Inter, sans-serif', 'font-weight': '600', 'font-size': '16px',
-                  'padding-top': '18px', 'padding-bottom': '18px', width: '100%',
-                  'background-color': '#ff4fa3', 'border-radius': '999px',
-                  ':hover': { 'background-color': '#ec3b90' }, ':focus': { 'background-color': '#ec3b90' }
-                }
-              }
-            }
-          }
-        });
-      });
-    });
-  }
-  if (programs.length) {
-    var ss = document.createElement('script');
-    ss.async = true;
-    ss.src = 'https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
-    ss.onload = shopifyInit;
-    ss.onerror = function () {
-      programs.forEach(function (p, i) {
-        $('buy-' + i).innerHTML = '<button type="button" class="btn btn-pink btn-lg" style="width:100%" data-chat>Message us to buy</button>';
-      });
+  /* ---- Countdown to sale end ---- */
+  if (saleOn && saleEnd) {
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var tick = function () {
+      var ms = saleEnd - new Date();
+      if (ms <= 0) { $('sale').hidden = true; document.body.classList.remove('has-sale'); return; }
+      var d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
+      var txt = (d ? d + 'd ' : '') + pad(h) + 'h ' + pad(m) + 'm ' + pad(s) + 's';
+      $('saleCountdown').textContent = txt;
+      document.querySelectorAll('[data-countdown]').forEach(function (el) { el.textContent = txt; });
     };
-    document.head.appendChild(ss);
+    tick(); setInterval(tick, 1000);
+  } else if (saleOn) { $('saleCountdown').parentNode.hidden = true; }
+
+  /* ---- Coaching spots ---- */
+  if (S.showSpots && +S.spotsLeft > 0) {
+    var n = +S.spotsLeft;
+    document.querySelectorAll('[data-spots]').forEach(function (el) {
+      el.querySelector('.spots-text').textContent = 'Only ' + n + ' coaching spot' + (n === 1 ? '' : 's') + ' left';
+      el.hidden = false;
+    });
   }
 
   /* ---- Coaching application form (forms.app) ---- */

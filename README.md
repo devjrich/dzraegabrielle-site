@@ -29,10 +29,12 @@ If something looks broken after a change, see *"Oops, I broke it"* below.
 | Program names, descriptions, bullet points | inside `programs` |
 | Client results / testimonials | inside `testimonials` (the section stays hidden until you add one) |
 | Questions & answers | inside `faq` |
+| "Only 3 coaching spots left" | `spotsLeft` (number), or `showSpots: false` to hide it. Keep it honest! |
+| Program prices shown on the page | `price` inside each program |
 
 ### 💲 Changing prices
-Prices and checkout come straight from your **Shopify** store. Change a price in Shopify and the website updates by itself.
-Discount codes are also created in Shopify (Discounts → Create discount). Then put the same code in `saleCode`.
+Checkout happens in your **Shopify** store. If you change a price in Shopify, also change `price` for that program in `settings.js` so the page matches.
+During a sale, the "Get the program" button applies your code automatically at checkout. Create the code in Shopify first (Discounts → Create discount), then put the same code in `saleCode` and the percent in `salePercent`.
 
 ### 📝 Your coaching application form
 The form on the page is your **forms.app** form. To change its questions, edit it in forms.app and the website updates by itself.
@@ -68,7 +70,7 @@ Or just text your web person. It's a 2-minute fix.
 - Design: bone/ink/pink palette, Inter Tight + Inter + Instrument Serif. Colors are at the top of `style.css`.
 - Plain static site: `index.html`, `style.css`, `site.js`, `settings.js`, `images/`. No build step.
 - Hosted with GitHub Pages (Settings → Pages → Deploy from branch → `main` / root).
-- Buy buttons: Shopify Buy Button SDK (store `rqrubu-za.myshopify.com`), set to go straight to checkout. Product IDs are in `settings.js`.
+- Buy buttons: Shopify cart permalinks (`/cart/<variantId>:1?discount=CODE`) on dzraegabriellecoaching.myshopify.com, straight to checkout. Variant IDs are in `settings.js`.
 - Application form: forms.app standard embed (form ID in `settings.js`), with a fallback link.
 - Live chat: Tawk.to widget (same one as the old site). "Message us" opens it.
 - Custom domain: add a `CNAME` file containing `dzraegabrielle.com`, set the domain under Settings → Pages, and point DNS at GitHub Pages

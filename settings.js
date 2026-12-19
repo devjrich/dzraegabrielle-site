@@ -15,6 +15,7 @@ window.SITE = {
   communityLink: "https://www.skool.com/transformation-institute-4332/about?ref=3ef3dd6be05b41128e6156a1aac48ebd",
   instagramLink: "https://www.instagram.com/dzrae.gabrielle",
   email:         "dzrae@dzraegabrielle.com",
+  shopLink:      "https://dzraegabriellecoaching.myshopify.com",
 
 
   /* ---------- SALE BANNER (top of the page) ----------
@@ -25,11 +26,22 @@ window.SITE = {
   saleCode:  "SANTA",
   saleText:  "15% off your entire order",
   saleEnds:  "2026-12-31",
+  salePercent: 15,      // used to show the discounted price on the page
+
+
+  /* ---------- 1:1 COACHING SPOTS ----------
+     showSpots: true shows "Only 3 spots left" on the coaching section.
+     Keep this number honest and update it when spots fill up.         */
+  showSpots:  true,
+  spotsLeft:  3,
 
 
   /* ---------- PROGRAMS ----------
-     Prices come from your Shopify store automatically.
-     To change a price, change it in Shopify, not here.
+     "price"   = the price shown on the page (numbers only, no $).
+                 If you change a price in Shopify, change it here too.
+     "buyLink" = the program's page in your Shopify store.
+     "variantId" = Shopify's number for the product. The "Buy" button uses
+                 it to go straight to checkout. Don't change it.
      "shopifyId" is the product number from Shopify. Don't change it
      unless you replace the product.                                   */
   programs: [
@@ -45,7 +57,9 @@ window.SITE = {
         "Checklists and a tracker so you can see your progress"
       ],
       tag: "Signature program",
-      shopifyId: "10994922193061"
+      price: "49",
+      buyLink: "https://dzraegabriellecoaching.myshopify.com/products/digital-product",
+      variantId: "51695752511653"
     },
     {
       name: "Muscle Gain",
@@ -60,7 +74,9 @@ window.SITE = {
         "Checklists and a tracker to see your gains"
       ],
       tag: "",
-      shopifyId: "10994985336997"
+      price: "44",
+      buyLink: "https://dzraegabriellecoaching.myshopify.com/products/digital-product-1",
+      variantId: "51696362258597"
     },
     {
       name: "Build-A-Butt",
@@ -74,7 +90,9 @@ window.SITE = {
         "Checklists and a tracker to see your progress"
       ],
       tag: "",
-      shopifyId: "10995004113061"
+      price: "34",
+      buyLink: "https://dzraegabriellecoaching.myshopify.com/products/digital-product-2",
+      variantId: "51696571252901"
     },
     {
       name: "General Health",
@@ -89,7 +107,9 @@ window.SITE = {
         "Daily checklists, plus sleep and recovery tips"
       ],
       tag: "",
-      shopifyId: "10995022495909"
+      price: "44",
+      buyLink: "https://dzraegabriellecoaching.myshopify.com/products/digital-product-3",
+      variantId: "51696773791909"
     }
   ],
 
