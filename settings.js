@@ -59,7 +59,7 @@ window.SITE = {
       buyLink: "https://dzraegabrielle.checkoutpage.com/the-fat-loss-program"
     },
     {
-      name: "Muscle Gain",
+      name: "Muscle Build",
       goal: "build muscle",
       tagline: "Build lean, strong muscle without guessing.",
       description: "A 12-week plan that tells you what to lift, how heavy, and how to eat to grow.",
