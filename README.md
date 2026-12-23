@@ -35,12 +35,12 @@ If something looks broken after a change, see *"Oops, I broke it"* below.
 
 ### 💲 Changing prices
 Checkout happens in **Checkout Page** (checkoutpage.com), and the money goes to your own Stripe. If you change a price in Checkout Page, also change `price` for that program in `settings.js` so the page matches.
-During a sale, the "Get the program" button applies your code automatically at checkout. Create the code in Checkout Page first (Coupons → Create coupon), then put the same code in `saleCode` and the percent in `salePercent`.
+During a sale, your code is applied automatically at checkout. Create the code in Checkout Page first (Coupons → Create coupon), then put the same code in `saleCode` and the percent in `salePercent`.
 
 ### 🛒 Your shopping cart
 "Add to cart" lets people pick several programs and pay once. The cart uses its own combined checkout in Checkout Page, called "Program cart".
 **That checkout has its own copy of each price and each program file.** When you change a price or upload a new program file, change it in three places: the program's own checkout, the "Program cart" checkout, and (for prices) `settings.js`.
-To hide the cart, set `showCart: false`. The "Get the program" buttons keep working either way.
+To hide the cart, set `showCart: false`. The "Get the program" buttons add to the cart while it is on, and go to each program's own checkout when it is hidden.
 
 ### 📅 Your "Book a call" calendar
 The calendar on the page is your **Calendly**. Change your hours, call length and questions in Calendly and the website updates by itself.

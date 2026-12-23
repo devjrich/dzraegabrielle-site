@@ -155,11 +155,22 @@
     var save = function () { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} draw(); };
     var openCart = function () { if (!cartEl.open) { cartEl.showModal(); document.documentElement.classList.add('cart-open'); } };
 
+    // "Get the program" adds to the cart too. Its link stays the program's own checkout,
+    // which is what it opens whenever the cart is hidden or can't run.
+    stage.querySelectorAll('.buy-btn').forEach(function (a) {
+      var add = a.parentNode.querySelector('.cart-add');
+      if (!add) return;
+      a.setAttribute('data-add', add.getAttribute('data-add'));
+    });
+
     $('cartBtn').addEventListener('click', openCart);
     $('cartClose').addEventListener('click', function () { cartEl.close(); });
     cartEl.addEventListener('close', function () { document.documentElement.classList.remove('cart-open'); });
     stage.addEventListener('click', function (e) {
-      var b = e.target.closest('.cart-add'); if (!b) return;
+      var b = e.target.closest('[data-add]'); if (!b) return;
+      // Stop here so Checkout Page's own click listener doesn't open the single checkout.
+      // The buttons keep its cp-button class: overlay.js needs one on the page to set itself up.
+      e.preventDefault(); e.stopPropagation();
       var c = b.getAttribute('data-add');
       if (cart.indexOf(c) < 0) { cart.push(c); save(); }
       openCart();
