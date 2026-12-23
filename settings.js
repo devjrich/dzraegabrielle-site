@@ -164,7 +164,7 @@ window.SITE = {
     },
     {
       q: "Can I buy more than one program at once?",
-      a: "Yes. Tap “Add to cart” on each program you want, then open your cart and check out once for all of them."
+      a: "Yes. Tap “Get the program” or “Add to cart” on each program you want, then check out once for all of them."
     },
     {
       q: "Do I have to cut out foods I love?",
@@ -180,7 +180,7 @@ window.SITE = {
     },
     {
       q: "How do I use the discount code?",
-      a: "When you tap “Get the program” during a sale, the code is already applied for you. You can also type a code in at checkout under “Add discount code”."
+      a: "When you check out during a sale, the code is already applied for you. You can also type a code in at checkout under “Add discount code”."
     }
   ]
 };
