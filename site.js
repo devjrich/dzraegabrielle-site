@@ -144,6 +144,32 @@
     document.body.appendChild(fs);
   }
 
+  /* ---- Book a call (Calendly calendar, loaded when the visitor gets near it) ---- */
+  if (/^https:\/\/calendly\.com\/[^\/?#]/.test(S.bookingLink || '')) {
+    document.querySelectorAll('[data-book]').forEach(function (el) { el.hidden = false; });
+    var loadCalendly = function () {
+      var cs = document.createElement('script');
+      cs.async = true;
+      cs.src = 'https://assets.calendly.com/assets/external/widget.js';
+      cs.onload = function () {
+        try {
+          window.Calendly.initInlineWidget({
+            url: S.bookingLink + (S.bookingLink.indexOf('?') < 0 ? '?' : '&') + 'primary_color=ec3b90',
+            parentElement: $('bookEmbed'),
+            resize: true
+          });
+        } catch (e) {}
+      };
+      document.body.appendChild(cs);
+    };
+    if ('IntersectionObserver' in window) {
+      var bookIo = new IntersectionObserver(function (es) {
+        if (es.some(function (en) { return en.isIntersecting; })) { bookIo.disconnect(); loadCalendly(); }
+      }, { rootMargin: '800px 0px' });
+      bookIo.observe($('book'));
+    } else loadCalendly();
+  }
+
   /* ---- Testimonials (section hidden until added in settings.js) ---- */
   var tms = (S.testimonials || []).filter(function (t) { return t && (t.quote || t.result); });
   if (tms.length) {
@@ -190,12 +216,12 @@
   });
 
   /* ---- Nav + sticky mobile button ---- */
-  var nav = $('nav'), sticky = $('sticky'), progSec = $('programs'), applySec = $('apply');
+  var nav = $('nav'), sticky = $('sticky'), progSec = $('programs'), applySec = $('apply'), bookSec = $('book');
   function onScroll() {
     var y = window.scrollY, vh = window.innerHeight;
     nav.classList.toggle('scrolled', y > 10);
     function inView(el) { var r = el.getBoundingClientRect(); return r.top < vh && r.bottom > 0; }
-    sticky.classList.toggle('show', y > 700 && !inView(progSec) && !inView(applySec));
+    sticky.classList.toggle('show', y > 700 && !inView(progSec) && !inView(applySec) && !inView(bookSec));
   }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
@@ -204,7 +230,7 @@
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.sec-head, .prog-shell, .tile, .meet-grid > *, .coach-grid > *, .apply, .comm-grid > *, .faq-grid > *, .mani-text, .final h2').forEach(function (el) {
+    document.querySelectorAll('.sec-head, .prog-shell, .tile, .meet-grid > *, .book-grid > *, .coach-grid > *, .apply, .comm-grid > *, .faq-grid > *, .mani-text, .final h2').forEach(function (el) {
       el.classList.add('reveal'); io.observe(el);
     });
   }

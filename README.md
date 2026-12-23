@@ -24,6 +24,7 @@ If something looks broken after a change, see *"Oops, I broke it"* below.
 | Turn the sale banner on or off | `showSale: true` (on) or `showSale: false` (off) |
 | Sale code, wording, end date | `saleCode`, `saleText`, `saleEnds` (date like `"2027-01-31"`). The banner hides itself after the end date. |
 | Coaching application link | `applyLink` |
+| "Book a call" calendar | `bookingLink` (your Calendly event link). Leave it as `""` to hide the whole section. |
 | Free community link | `communityLink` |
 | Instagram / email | `instagramLink`, `email` |
 | Program names, descriptions, bullet points | inside `programs` |
@@ -35,6 +36,9 @@ If something looks broken after a change, see *"Oops, I broke it"* below.
 ### 💲 Changing prices
 Checkout happens in **Checkout Page** (checkoutpage.com), and the money goes to your own Stripe. If you change a price in Checkout Page, also change `price` for that program in `settings.js` so the page matches.
 During a sale, the "Get the program" button applies your code automatically at checkout. Create the code in Checkout Page first (Coupons → Create coupon), then put the same code in `saleCode` and the percent in `salePercent`.
+
+### 📅 Your "Book a call" calendar
+The calendar on the page is your **Calendly**. Change your hours, call length and questions in Calendly and the website updates by itself.
 
 ### 📝 Your coaching application form
 The form on the page is your **forms.app** form. To change its questions, edit it in forms.app and the website updates by itself.
@@ -72,6 +76,7 @@ Or just text your web person. It's a 2-minute fix.
 - Hosted with GitHub Pages (Settings → Pages → Deploy from branch → `main` / root).
 - Buy buttons: each `buyLink` in `settings.js` is a Checkout Page link. `site.js` adds `?coupon=CODE` during a sale and the `cp-button` class, and Checkout Page's `overlay.js` opens it as a pop-up. Without that script the link opens in a new tab.
 - Application form: forms.app standard embed (form ID in `settings.js`), with a fallback link.
+- Book a call: Calendly inline widget, loaded only when a visitor scrolls near it. Hidden unless `bookingLink` is a `https://calendly.com/...` link.
 - Live chat: Tawk.to widget (same one as the old site). "Message us" opens it.
 - Custom domain: add a `CNAME` file containing `dzraegabrielle.com`, set the domain under Settings → Pages, and point DNS at GitHub Pages
   (A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` CNAME → `<user>.github.io`). Then tick "Enforce HTTPS".
