@@ -39,10 +39,13 @@
   /* ---- Prices + checkout links ---- */
   function money(n) { return '$' + (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, ''); }
   function checkoutUrl(p) {
-    if (!p.variantId || !S.shopLink) return p.buyLink || '#';
-    return S.shopLink.replace(/\/$/, '') + '/cart/' + encodeURIComponent(p.variantId) + ':1' +
-      (saleOn ? '?discount=' + encodeURIComponent(S.saleCode) : '');
+    if (!p.buyLink) return '#';
+    if (!saleOn) return p.buyLink;
+    return p.buyLink + (p.buyLink.indexOf('?') < 0 ? '?' : '&') + 'coupon=' + encodeURIComponent(S.saleCode);
   }
+  // Checkout Page's overlay.js opens links with this class as a pop-up.
+  // If that script can't load, the link still opens the checkout in a new tab.
+  function popupClass(p) { return /^https:\/\/[^\/]+\.checkoutpage\.com\//.test(p.buyLink || '') ? ' cp-button' : ''; }
   function priceHtml(p) {
     var full = parseFloat(p.price);
     if (isNaN(full)) return '';
@@ -75,8 +78,7 @@
       '<div class="pp-buy">' +
         '<div class="pp-buy-top"><strong>Start ' + esc(p.name) + ' today</strong><p>12 weeks · Beginner to advanced · Instant access</p></div>' +
         '<div>' + priceHtml(p) +
-          '<a class="btn btn-pink btn-lg buy-btn" href="' + esc(checkoutUrl(p)) + '" target="_blank" rel="noopener">Get the program <span class="arr">→</span></a>' +
-          (p.buyLink ? '<a class="buy-sub" href="' + esc(p.buyLink) + '" target="_blank" rel="noopener">See program details</a>' : '') +
+          '<a class="btn btn-pink btn-lg buy-btn' + popupClass(p) + '" href="' + esc(checkoutUrl(p)) + '" target="_blank" rel="noopener">Get the program <span class="arr">→</span></a>' +
         '</div>' +
         (saleOn && saleEnd ? '<div class="timer">Sale ends in <span data-countdown>…</span></div>' : '') +
         '<div class="pp-trust"><span>No extreme diets</span><span>No banned foods</span><span>Secure checkout</span></div>' +
@@ -177,6 +179,14 @@
     e.preventDefault();
     if (window.Tawk_API && typeof window.Tawk_API.maximize === 'function') window.Tawk_API.maximize();
     else if (S.email) window.location.href = 'mailto:' + S.email;
+  });
+
+  /* ---- Keep the chat bubble off the checkout while it's open ---- */
+  window.addEventListener('message', function (e) {
+    if (!/^https:\/\/([^\/]+\.)?checkoutpage\.com$/.test(e.origin)) return;
+    var type = e.data && e.data.type, T = window.Tawk_API;
+    if (type === 'checkoutpage.open' && T && T.hideWidget) T.hideWidget();
+    if (type === 'checkoutpage.close' && T && T.showWidget) T.showWidget();
   });
 
   /* ---- Nav + sticky mobile button ---- */

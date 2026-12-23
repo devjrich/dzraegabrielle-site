@@ -123,7 +123,6 @@ section{padding:clamp(80px,11vw,150px) 0}
 .pp-buy{align-self:stretch;background:var(--bone);border-radius:var(--r-sm);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
 .pp-buy-top p{font-size:14px;color:var(--grey)}
 .pp-buy-top strong{display:block;font-family:var(--display);font-size:22px;letter-spacing:-.02em;color:var(--ink);margin-bottom:6px}
-.shopify-slot{min-height:120px}
 .buy-loading{font-size:14px;color:var(--grey);padding:16px 0}
 .pp-code{font-size:13px;color:var(--grey);text-align:center}
 .pp-code b{color:var(--pink-d)}
@@ -293,7 +292,6 @@ section{padding:clamp(80px,11vw,150px) 0}
 .price-note{font-size:13.5px;color:var(--grey);margin-top:8px}
 .price-note b{color:var(--pink-d)}
 .buy-btn{width:100%;margin-top:18px}
-.buy-sub{display:block;text-align:center;font-size:13.5px;font-weight:500;color:var(--grey);margin-top:12px;text-decoration:underline;text-underline-offset:3px}
 .timer{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);background:var(--blush);border-radius:12px;padding:10px 14px}
 .timer span{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--pink-d)}
 .timer{flex-wrap:wrap;justify-content:center}
