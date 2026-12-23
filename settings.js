@@ -15,7 +15,6 @@ window.SITE = {
   communityLink: "https://www.skool.com/transformation-institute-4332/about?ref=3ef3dd6be05b41128e6156a1aac48ebd",
   instagramLink: "https://www.instagram.com/dzrae.gabrielle",
   email:         "dzrae@dzraegabrielle.com",
-  shopLink:      "https://dzraegabriellecoaching.myshopify.com",
 
 
   /* ---------- SALE BANNER (top of the page) ----------
@@ -38,12 +37,10 @@ window.SITE = {
 
   /* ---------- PROGRAMS ----------
      "price"   = the price shown on the page (numbers only, no $).
-                 If you change a price in Shopify, change it here too.
-     "buyLink" = the program's page in your Shopify store.
-     "variantId" = Shopify's number for the product. The "Buy" button uses
-                 it to go straight to checkout. Don't change it.
-     "shopifyId" is the product number from Shopify. Don't change it
-     unless you replace the product.                                   */
+                 If you change a price in Checkout Page, change it here too.
+     "buyLink" = the program's checkout link from Checkout Page
+                 (open the checkout there, then "Share checkout" > "Copy link").
+                 The sale code is added for you while the sale is on.   */
   programs: [
     {
       name: "Fat Loss",
@@ -58,8 +55,7 @@ window.SITE = {
       ],
       tag: "Signature program",
       price: "49",
-      buyLink: "https://dzraegabriellecoaching.myshopify.com/products/digital-product",
-      variantId: "51695752511653"
+      buyLink: "https://dzraegabrielle.checkoutpage.com/the-fat-loss-program"
     },
     {
       name: "Muscle Gain",
@@ -75,8 +71,7 @@ window.SITE = {
       ],
       tag: "",
       price: "44",
-      buyLink: "https://dzraegabriellecoaching.myshopify.com/products/digital-product-1",
-      variantId: "51696362258597"
+      buyLink: "https://dzraegabrielle.checkoutpage.com/the-muscle-build-program"
     },
     {
       name: "Build-A-Butt",
@@ -91,8 +86,7 @@ window.SITE = {
       ],
       tag: "",
       price: "34",
-      buyLink: "https://dzraegabriellecoaching.myshopify.com/products/digital-product-2",
-      variantId: "51696571252901"
+      buyLink: "https://dzraegabrielle.checkoutpage.com/the-build-a-butt-program"
     },
     {
       name: "General Health",
@@ -108,8 +102,23 @@ window.SITE = {
       ],
       tag: "",
       price: "44",
-      buyLink: "https://dzraegabriellecoaching.myshopify.com/products/digital-product-3",
-      variantId: "51696773791909"
+      buyLink: "https://dzraegabrielle.checkoutpage.com/the-general-health-program"
+    },
+    {
+      name: "Super Arm Toning",
+      goal: "tone my arms",
+      tagline: "Stronger arms. Sculpted shoulders.",
+      description: "No guesswork. Just a clear 12-week plan that shows you when to train and when to rest.",
+      includes: [
+        "Beginner, intermediate and advanced plans",
+        "Smart weekly schedule with rest days built in",
+        "Know what to eat: targets, plate guide, grocery list",
+        "Every exercise shown step by step",
+        "Logs and a tracker so you can see your progress"
+      ],
+      tag: "",
+      price: "34",
+      buyLink: "https://dzraegabrielle.checkoutpage.com/the-super-arm-toning-program"
     }
   ],
 
@@ -130,7 +139,7 @@ window.SITE = {
   faq: [
     {
       q: "Which program is right for me?",
-      a: "Pick the goal that matters most to you right now: losing fat, building muscle, growing your glutes, or just feeling healthier. Still not sure? Tap “Message us” at the bottom of the page and we'll help you choose."
+      a: "Pick the goal that matters most to you right now: losing fat, building muscle, growing your glutes, toning your arms, or just feeling healthier. Still not sure? Tap “Message us” at the bottom of the page and we'll help you choose."
     },
     {
       q: "I'm a total beginner. Will this work for me?",
@@ -150,7 +159,7 @@ window.SITE = {
     },
     {
       q: "How do I use the discount code?",
-      a: "Enter the code at checkout and the discount is applied to your whole order."
+      a: "When you tap “Get the program” during a sale, the code is already applied for you. You can also type a code in at checkout under “Add discount code”."
     }
   ]
 };
