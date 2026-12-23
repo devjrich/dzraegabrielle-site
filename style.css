@@ -174,6 +174,20 @@ section{padding:clamp(80px,11vw,150px) 0}
 .result blockquote{margin:18px 0;font-size:17px}
 .result figcaption{font-size:14px;font-weight:600;color:var(--grey)}
 
+/* ============ Book a call ============ */
+[data-book][hidden]{display:none}
+.hero-book{margin-top:22px;font-size:15.5px;color:var(--grey)}
+.hero-book a{font-weight:600;color:var(--pink-d);text-decoration:underline;text-underline-offset:4px}
+.book{padding-top:0}
+.book-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(40px,6vw,90px);align-items:start}
+.book-steps{list-style:none;counter-reset:step;margin-top:38px;max-width:420px}
+.book-steps li{counter-increment:step;display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line);font-weight:500}
+.book-steps li::before{content:counter(step);flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-family:var(--display);font-weight:600;font-size:14px}
+.book-card{background:var(--paper);border-radius:var(--r);padding:clamp(8px,1.4vw,18px);box-shadow:0 50px 90px -60px rgba(18,16,20,.5)}
+.book-embed{min-height:700px;border-radius:var(--r-sm);overflow:hidden}
+.book-alt{text-align:center;font-size:14px;color:var(--grey);padding:14px 10px 10px}
+.book-alt a{font-weight:600;color:var(--pink-d)}
+
 /* ============ Coaching ============ */
 .coaching{background:var(--ink);color:#fff;border-radius:40px 40px 0 0}
 .coach-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:end}
@@ -239,7 +253,7 @@ section{padding:clamp(80px,11vw,150px) 0}
 /* ============ Tablet ============ */
 @media (max-width:1000px){
   .nav-links{display:none}
-  .hero-grid,.meet-grid,.coach-grid,.comm-grid,.faq-grid{grid-template-columns:1fr}
+  .hero-grid,.meet-grid,.book-grid,.coach-grid,.comm-grid,.faq-grid{grid-template-columns:1fr}
   .hero-visual{max-width:520px;width:100%;margin:10px auto 0}
   .prog-shell{grid-template-columns:1fr}
   .prog-tabs{position:static;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}

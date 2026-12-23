@@ -33,6 +33,7 @@
       <a href="#programs">Programs</a>
       <a href="#inside">What's inside</a>
       <a href="#coaching">1:1 Coaching</a>
+      <a href="#book" data-book hidden>Book a call</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a href="#programs" class="btn btn-dark btn-sm">Start now</a>
@@ -52,6 +53,7 @@
         <a href="#programs" class="btn btn-pink btn-lg">Find my program <span class="arr">→</span></a>
         <a href="#coaching" class="btn btn-line btn-lg">Apply for 1:1 coaching</a>
       </div>
+      <p class="hero-book" data-book hidden>Rather talk first? <a href="#book">Book a free call</a></p>
       <dl class="hero-stats">
         <div><dt>12 weeks</dt><dd>mapped out, week by week</dd></div>
         <div><dt>3 levels</dt><dd>beginner, intermediate, advanced</dd></div>
@@ -171,6 +173,26 @@
   </div>
 </section>
 
+<!-- ================= BOOK A CALL (hidden until bookingLink is set in settings.js) ================= -->
+<section class="book" id="book" data-book hidden>
+  <div class="wrap book-grid">
+    <div class="book-copy">
+      <p class="kicker">Free consultation call</p>
+      <h2>Let's talk <i>it through.</i></h2>
+      <p class="sec-sub left">Not sure if a program or 1:1 coaching is right for you? Book a free call and let's figure it out together.</p>
+      <ol class="book-steps">
+        <li>Choose a day</li>
+        <li>Pick a time that suits you</li>
+        <li>Get your confirmation by email</li>
+      </ol>
+    </div>
+    <div class="book-card">
+      <div class="book-embed" id="bookEmbed"></div>
+      <p class="book-alt">Calendar not showing? <a data-link="bookingLink" href="#" target="_blank" rel="noopener">Open it in a new tab ↗</a></p>
+    </div>
+  </div>
+</section>
+
 <!-- ================= COACHING ================= -->
 <section class="coaching" id="coaching">
   <div class="wrap">
@@ -254,6 +276,7 @@
     <nav class="foot-links">
       <a href="#programs">Programs</a>
       <a href="#coaching">1:1 Coaching</a>
+      <a href="#book" data-book hidden>Book a call</a>
       <a data-link="communityLink" href="#" target="_blank" rel="noopener">Free community</a>
       <a data-link="instagramLink" href="#" target="_blank" rel="noopener">Instagram</a>
       <a id="emailLink" href="#">Email</a>

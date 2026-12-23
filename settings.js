@@ -12,6 +12,7 @@ window.SITE = {
   /* ---------- YOUR LINKS ---------- */
   applyLink:     "https://6cpbnsep.forms.app/volunteer-application-form",
   applyFormId:   "6813dff40d66edf2740dc77c",   // forms.app form number (shown on the page)
+  bookingLink:   "https://calendly.com/dzraegabriellecoaching/free-consultation-call",   // your Calendly link. Make it "" to hide "Book a call"
   communityLink: "https://www.skool.com/transformation-institute-4332/about?ref=3ef3dd6be05b41128e6156a1aac48ebd",
   instagramLink: "https://www.instagram.com/dzrae.gabrielle",
   email:         "dzrae@dzraegabrielle.com",
