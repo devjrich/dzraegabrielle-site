@@ -37,6 +37,11 @@ If something looks broken after a change, see *"Oops, I broke it"* below.
 Checkout happens in **Checkout Page** (checkoutpage.com), and the money goes to your own Stripe. If you change a price in Checkout Page, also change `price` for that program in `settings.js` so the page matches.
 During a sale, the "Get the program" button applies your code automatically at checkout. Create the code in Checkout Page first (Coupons → Create coupon), then put the same code in `saleCode` and the percent in `salePercent`.
 
+### 🛒 Your shopping cart
+"Add to cart" lets people pick several programs and pay once. The cart uses its own combined checkout in Checkout Page, called "Program cart".
+**That checkout has its own copy of each price and each program file.** When you change a price or upload a new program file, change it in three places: the program's own checkout, the "Program cart" checkout, and (for prices) `settings.js`.
+To hide the cart, set `showCart: false`. The "Get the program" buttons keep working either way.
+
 ### 📅 Your "Book a call" calendar
 The calendar on the page is your **Calendly**. Change your hours, call length and questions in Calendly and the website updates by itself.
 
@@ -75,6 +80,7 @@ Or just text your web person. It's a 2-minute fix.
 - Plain static site: `index.html`, `style.css`, `site.js`, `settings.js`, `images/`. No build step.
 - Hosted with GitHub Pages (Settings → Pages → Deploy from branch → `main` / root).
 - Buy buttons: each `buyLink` in `settings.js` is a Checkout Page link. `site.js` adds `?coupon=CODE` during a sale and the `cp-button` class, and Checkout Page's `overlay.js` opens it as a pop-up. Without that script the link opens in a new tab.
+- Cart: chosen `cartCode`s are kept in the visitor's browser (localStorage). "Check out" opens `cartLink` with `?<cartCode>=<cartCode>` for each program (variant reference = option SKU in Checkout Page), plus the sale coupon.
 - Application form: forms.app standard embed (form ID in `settings.js`), with a fallback link.
 - Book a call: Calendly inline widget, loaded only when a visitor scrolls near it. Hidden unless `bookingLink` is a `https://calendly.com/...` link.
 - Live chat: Tawk.to widget (same one as the old site). "Message us" opens it.

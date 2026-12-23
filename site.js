@@ -60,6 +60,8 @@
 
   /* ---- Programs: tabs + panels ---- */
   var programs = S.programs || [];
+  var cartOn = !!(S.showCart && /^https:\/\//.test(S.cartLink || ''));
+  function inCartList(p) { return cartOn && !!p.cartCode && !isNaN(parseFloat(p.price)); }
   var tabs = $('progTabs'), stage = $('progStage');
   tabs.innerHTML = programs.map(function (p, i) {
     return '<button type="button" role="tab" class="prog-tab" id="tab-' + i + '" aria-controls="panel-' + i + '" aria-selected="' + (i === 0) + '">' +
@@ -79,6 +81,7 @@
         '<div class="pp-buy-top"><strong>Start ' + esc(p.name) + ' today</strong><p>12 weeks · Beginner to advanced · Instant access</p></div>' +
         '<div>' + priceHtml(p) +
           '<a class="btn btn-pink btn-lg buy-btn' + popupClass(p) + '" href="' + esc(checkoutUrl(p)) + '" target="_blank" rel="noopener">Get the program <span class="arr">→</span></a>' +
+          (inCartList(p) ? '<button type="button" class="btn btn-line btn-lg cart-add" data-add="' + esc(p.cartCode) + '">Add to cart</button>' : '') +
         '</div>' +
         (saleOn && saleEnd ? '<div class="timer">Sale ends in <span data-countdown>…</span></div>' : '') +
         '<div class="pp-trust"><span>No extreme diets</span><span>No banned foods</span><span>Secure checkout</span></div>' +
@@ -106,6 +109,77 @@
     if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); select((cur + 1) % programs.length, true); }
     if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); select((cur - 1 + programs.length) % programs.length, true); }
   });
+
+  /* ---- Shopping cart: pick several programs, pay once ---- */
+  if (cartOn) {
+    var KEY = 'dzrae-cart', cartEl = $('cart'), cart = [];
+    var byCode = function (c) { return programs.filter(function (p) { return inCartList(p) && p.cartCode === c; })[0]; };
+    try { cart = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+    cart = Array.isArray(cart) ? cart.filter(function (c, i, a) { return byCode(c) && a.indexOf(c) === i; }) : [];
+
+    // Each program is one tick box on the combined checkout; ?code=code ticks it.
+    var cartUrl = function () {
+      var q = cart.map(function (c) { return encodeURIComponent(c) + '=' + encodeURIComponent(c); });
+      if (saleOn) q.push('coupon=' + encodeURIComponent(S.saleCode));
+      return S.cartLink + (S.cartLink.indexOf('?') < 0 ? '?' : '&') + q.join('&');
+    };
+    var draw = function () {
+      var items = cart.map(byCode), rest = programs.filter(function (p) { return inCartList(p) && cart.indexOf(p.cartCode) < 0; });
+      var sum = items.reduce(function (t, p) { return t + parseFloat(p.price); }, 0);
+      var pct = saleOn ? parseFloat(S.salePercent) || 0 : 0, off = Math.round(sum * pct) / 100;
+      $('cartBtn').hidden = false;
+      $('cartBtn').setAttribute('aria-label', 'Open cart, ' + items.length + (items.length === 1 ? ' program' : ' programs'));
+      $('cartCount').hidden = !items.length;
+      $('cartCount').textContent = items.length;
+      document.querySelectorAll('.cart-add').forEach(function (b) {
+        var on = cart.indexOf(b.getAttribute('data-add')) >= 0;
+        b.classList.toggle('added', on);
+        b.textContent = on ? 'In your cart. View cart' : 'Add to cart';
+      });
+      $('cartBody').innerHTML =
+        (items.length ? '<ul class="cart-list">' + items.map(function (p) {
+          return '<li><div><b>The ' + esc(p.name) + ' Program</b><small>12-week plan</small></div><span>' + money(parseFloat(p.price)) + '</span>' +
+            '<button type="button" data-remove="' + esc(p.cartCode) + '" aria-label="Remove ' + esc(p.name) + '">Remove</button></li>';
+        }).join('') + '</ul>' : '<p class="cart-empty">Your cart is empty. Add the programs you want and pay for them all at once.</p>') +
+        (rest.length ? '<p class="cart-more">' + (items.length ? 'Add another' : 'Choose your programs') + '</p><ul class="cart-list cart-rest">' + rest.map(function (p) {
+          return '<li><div><b>' + esc(p.name) + '</b><small>I want to ' + esc(p.goal) + '</small></div><span>' + money(parseFloat(p.price)) + '</span>' +
+            '<button type="button" data-put="' + esc(p.cartCode) + '" aria-label="Add ' + esc(p.name) + '">Add</button></li>';
+        }).join('') + '</ul>' : '');
+      $('cartFoot').innerHTML = !items.length ? '' :
+        (off ? '<p class="cart-line"><span>Subtotal</span><span>' + money(sum) + '</span></p>' +
+          '<p class="cart-line cart-off"><span>Code ' + esc(S.saleCode) + ' (' + pct + '% off)</span><span>-' + money(off) + '</span></p>' : '') +
+        '<p class="cart-line cart-total"><span>Total</span><span>' + money(sum - off) + '</span></p>' +
+        '<a class="btn btn-pink btn-lg' + popupClass({ buyLink: S.cartLink }) + '" id="cartGo" href="' + esc(cartUrl()) + '" target="_blank" rel="noopener">Check out <span class="arr">→</span></a>' +
+        '<p class="cart-note">One secure payment. Every program is sent to your email.</p>';
+    };
+    var save = function () { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} draw(); };
+    var openCart = function () { if (!cartEl.open) { cartEl.showModal(); document.documentElement.classList.add('cart-open'); } };
+
+    $('cartBtn').addEventListener('click', openCart);
+    $('cartClose').addEventListener('click', function () { cartEl.close(); });
+    cartEl.addEventListener('close', function () { document.documentElement.classList.remove('cart-open'); });
+    stage.addEventListener('click', function (e) {
+      var b = e.target.closest('.cart-add'); if (!b) return;
+      var c = b.getAttribute('data-add');
+      if (cart.indexOf(c) < 0) { cart.push(c); save(); }
+      openCart();
+    });
+    cartEl.addEventListener('click', function (e) {
+      if (e.target === cartEl) return cartEl.close();
+      var add = e.target.closest('[data-put]'), rem = e.target.closest('[data-remove]');
+      if (add) cart.push(add.getAttribute('data-put'));
+      if (rem) cart = cart.filter(function (c) { return c !== rem.getAttribute('data-remove'); });
+      if (add || rem) { save(); $('cartClose').focus(); }
+      // The checkout pop-up opens on the page underneath, so the cart steps aside.
+      if (e.target.closest('#cartGo')) setTimeout(function () { cartEl.close(); }, 0);
+    });
+    window.addEventListener('storage', function (e) {
+      if (e.key !== KEY) return;
+      try { cart = (JSON.parse(e.newValue) || []).filter(byCode); } catch (x) { cart = []; }
+      draw();
+    });
+    draw();
+  }
 
   /* ---- Countdown to sale end ---- */
   if (saleOn && saleEnd) {
