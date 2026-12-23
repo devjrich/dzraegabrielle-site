@@ -36,7 +36,13 @@
       <a href="#book" data-book hidden>Book a call</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a href="#programs" class="btn btn-dark btn-sm">Start now</a>
+    <div class="nav-actions">
+      <button type="button" class="cart-btn" id="cartBtn" aria-haspopup="dialog" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8zM9 8V7a3 3 0 0 1 6 0v1"/></svg>
+        <span class="cart-count" id="cartCount" hidden></span>
+      </button>
+      <a href="#programs" class="btn btn-dark btn-sm">Start now</a>
+    </div>
   </div>
 </header>
 
@@ -103,7 +109,7 @@
     <div class="sec-head">
       <p class="kicker">The programs</p>
       <h2>What's your goal?</h2>
-      <p class="sec-sub">Choose one. Every program is a complete 12-week plan you open on your phone and simply follow.</p>
+      <p class="sec-sub">Choose one or add a few. Every program is a complete 12-week plan you open on your phone and simply follow.</p>
     </div>
 
     <div class="prog-shell">
@@ -286,6 +292,19 @@
 </footer>
 
 <a href="#programs" class="sticky" id="sticky">Find my program <span class="arr">→</span></a>
+
+<!-- ================= CART (shown when showCart is true in settings.js) ================= -->
+<dialog class="cart" id="cart" aria-labelledby="cartTitle">
+  <div class="cart-in">
+    <div class="cart-head">
+      <h2 id="cartTitle">Your cart</h2>
+      <button type="button" class="cart-x" id="cartClose" aria-label="Close cart">×</button>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-foot" id="cartFoot"></div>
+  </div>
+</dialog>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script src="site.js"></script>

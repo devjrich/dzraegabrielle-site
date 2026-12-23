@@ -36,12 +36,23 @@ window.SITE = {
   spotsLeft:  3,
 
 
+  /* ---------- SHOPPING CART ----------
+     Lets people pick several programs and pay once.
+     showCart: true  = show "Add to cart",  false = hide it.
+     cartLink = the combined checkout in Checkout Page.
+     Its prices are set separately there, so if you change a program's
+     price, change it in that checkout too.                            */
+  showCart:  true,
+  cartLink:  "https://dzraegabrielle.checkoutpage.com/your-programs",
+
+
   /* ---------- PROGRAMS ----------
      "price"   = the price shown on the page (numbers only, no $).
                  If you change a price in Checkout Page, change it here too.
      "buyLink" = the program's checkout link from Checkout Page
                  (open the checkout there, then "Share checkout" > "Copy link").
-                 The sale code is added for you while the sale is on.   */
+                 The sale code is added for you while the sale is on.
+     "cartCode" = how the cart checkout knows this program. Don't change it. */
   programs: [
     {
       name: "Fat Loss",
@@ -56,7 +67,8 @@ window.SITE = {
       ],
       tag: "Signature program",
       price: "49",
-      buyLink: "https://dzraegabrielle.checkoutpage.com/the-fat-loss-program"
+      buyLink: "https://dzraegabrielle.checkoutpage.com/the-fat-loss-program",
+      cartCode: "fat-loss"
     },
     {
       name: "Muscle Build",
@@ -72,7 +84,8 @@ window.SITE = {
       ],
       tag: "",
       price: "44",
-      buyLink: "https://dzraegabrielle.checkoutpage.com/the-muscle-build-program"
+      buyLink: "https://dzraegabrielle.checkoutpage.com/the-muscle-build-program",
+      cartCode: "muscle-build"
     },
     {
       name: "Build-A-Butt",
@@ -87,7 +100,8 @@ window.SITE = {
       ],
       tag: "",
       price: "34",
-      buyLink: "https://dzraegabrielle.checkoutpage.com/the-build-a-butt-program"
+      buyLink: "https://dzraegabrielle.checkoutpage.com/the-build-a-butt-program",
+      cartCode: "build-a-butt"
     },
     {
       name: "General Health",
@@ -103,7 +117,8 @@ window.SITE = {
       ],
       tag: "",
       price: "44",
-      buyLink: "https://dzraegabrielle.checkoutpage.com/the-general-health-program"
+      buyLink: "https://dzraegabrielle.checkoutpage.com/the-general-health-program",
+      cartCode: "general-health"
     },
     {
       name: "Super Arm Toning",
@@ -119,7 +134,8 @@ window.SITE = {
       ],
       tag: "",
       price: "34",
-      buyLink: "https://dzraegabrielle.checkoutpage.com/the-super-arm-toning-program"
+      buyLink: "https://dzraegabrielle.checkoutpage.com/the-super-arm-toning-program",
+      cartCode: "super-arm-toning"
     }
   ],
 
@@ -145,6 +161,10 @@ window.SITE = {
     {
       q: "I'm a total beginner. Will this work for me?",
       a: "Yes. Every program comes with beginner, intermediate and advanced plans, and every exercise is shown step by step."
+    },
+    {
+      q: "Can I buy more than one program at once?",
+      a: "Yes. Tap “Add to cart” on each program you want, then open your cart and check out once for all of them."
     },
     {
       q: "Do I have to cut out foods I love?",
