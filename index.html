@@ -15,8 +15,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<script src="settings.js"></script>
+<link rel="stylesheet" href="style.css?v=20261223">
+<!-- Always load fresh settings, so a change shows up for returning visitors without clearing anything. -->
+<script>document.write('<script src="settings.js?t=' + Math.floor(Date.now() / 60000) + '"><\/script>');</script>
 </head>
 <body>
 
@@ -307,7 +308,7 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="site.js"></script>
+<script src="site.js?v=20261223"></script>
 <script src="https://assets.checkoutpage.co/overlay.js" async></script>
 </body>
 </html>

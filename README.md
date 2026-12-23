@@ -78,6 +78,7 @@ Or just text your web person. It's a 2-minute fix.
 
 - Design: bone/ink/pink palette, Inter Tight + Inter + Instrument Serif. Colors are at the top of `style.css`.
 - Plain static site: `index.html`, `style.css`, `site.js`, `settings.js`, `images/`. No build step.
+- Browser caching: `settings.js` loads fresh each minute. When you change `site.js` or `style.css`, also change the `?v=` date on both in `index.html`, or returning visitors can get a mix of old and new files.
 - Hosted with GitHub Pages (Settings → Pages → Deploy from branch → `main` / root).
 - Buy buttons: each `buyLink` in `settings.js` is a Checkout Page link. `site.js` adds `?coupon=CODE` during a sale and the `cp-button` class, and Checkout Page's `overlay.js` opens it as a pop-up. Without that script the link opens in a new tab.
 - Cart: chosen `cartCode`s are kept in the visitor's browser (localStorage). "Check out" opens `cartLink` with `?<cartCode>=<cartCode>` for each program (variant reference = option SKU in Checkout Page), plus the sale coupon.
